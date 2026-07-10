@@ -662,3 +662,14 @@ footer {
     min-width: 760px;
   }
 }
+
+
+.source-card a + a {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.tag.pending {
+  background: var(--green-soft);
+  color: var(--green);
+}
