@@ -15,6 +15,12 @@ document.addEventListener("DOMContentLoaded", function () {
       judge(button);
     });
   });
+
+  document.querySelectorAll("#finalChecklist input[type='checkbox']").forEach(function (box) {
+    box.addEventListener("change", updateChecklistProgress);
+  });
+
+  updateChecklistProgress();
 });
 
 function scrollToBox(element) {
@@ -48,38 +54,37 @@ function assessInventory() {
   });
 
   const box = document.getElementById("inventoryFeedback");
-
   if (!box) return;
 
-  box.className = "feedback";
-
   if (missing > 0) {
+    box.className = "feedback neutral";
     box.innerHTML =
       "<h3>Noch nicht ganz.</h3>" +
-      "<p>Es sind noch " + missing + " Frage" + (missing === 1 ? "" : "n") + " offen. Füll sie ruhig aus. Es geht nicht um richtig oder falsch, sondern um ehrlich.</p>" +
-      "<p><strong>Erst anschauen. Dann entscheiden, was ihr wirklich regeln wollt.</strong></p>";
+      "<p>Es sind noch " + missing + " Frage" + (missing === 1 ? "" : "n") + " offen. Füll sie ruhig aus. Es geht nicht um richtig oder falsch, sondern um Orientierung.</p>";
     scrollToBox(box);
     return;
   }
 
   if (unknown >= 4) {
+    box.className = "feedback attention";
     box.innerHTML =
-      "<h3>Da hängt noch ziemlich viel in der Luft.</h3>" +
-      "<p>Kein Drama. Aber bitte auch kein romantisches Weglächeln. Wenn mehrere Punkte unklar sind, lohnt sich ein Gespräch, bevor Auto, Konto, Wohnung oder Vorsorge dazukommen.</p>" +
+      "<h3>Ihr habt mehrere offene Stellen gefunden.</h3>" +
+      "<p>Das ist nicht falsch. Es zeigt nur, wo ihr als Erstes hinschauen könnt.</p>" +
       "<ul>" +
       "<li>Startet mit Eigentum und Kosten.</li>" +
       "<li>Legt Belege in einen gemeinsamen oder je eigenen Lebensordner.</li>" +
       "<li>Prüft Patientenverfügung und Vorsorgeauftrag separat.</li>" +
       "</ul>" +
-      "<p><strong>Wenn ihr es wirklich nicht regeln wollt, ist auch das eine Entscheidung. Dann aber bitte bewusst.</strong></p>";
+      "<p><strong>Wenn ihr etwas bewusst nicht regeln wollt, ist auch das eine Entscheidung. Dann aber bewusst.</strong></p>";
     scrollToBox(box);
     return;
   }
 
   if (unknown >= 2 || partial >= 3) {
+    box.className = "feedback neutral";
     box.innerHTML =
-      "<h3>Ihr habt schon etwas – aber noch keinen festen Boden.</h3>" +
-      "<p>Ein paar Dinge sind offenbar geklärt, andere eher ungefähr. Genau dort entstehen später die berühmten Sätze: Ich dachte, das sei klar.</p>" +
+      "<h3>Ihr habt schon etwas – und ein paar Gesprächspunkte.</h3>" +
+      "<p>Ein paar Dinge sind offenbar geklärt, andere noch ungefähr. Genau dafür ist diese Bestandsaufnahme da.</p>" +
       "<ul>" +
       "<li>Besprecht zuerst die Punkte mit Teilweise oder Keine Ahnung.</li>" +
       "<li>Macht für grössere Anschaffungen eine kurze schriftliche Vereinbarung.</li>" +
@@ -90,9 +95,10 @@ function assessInventory() {
   }
 
   if (clear >= 5) {
+    box.className = "feedback good";
     box.innerHTML =
       "<h3>Schon ziemlich gut sortiert.</h3>" +
-      "<p>Ihr habt offenbar vieles bereits geklärt. Jetzt kommt der weniger glamouröse Teil: schriftlich festhalten, Belege ablegen, Formulare aktuell halten.</p>" +
+      "<p>Ihr habt offenbar vieles bereits geklärt. Jetzt kommt der praktische Teil: schriftlich festhalten, Belege ablegen, Formulare aktuell halten.</p>" +
       "<ul>" +
       "<li>Prüft, ob eure Abmachungen auch belegbar sind.</li>" +
       "<li>Legt Kopien in den Lebensordner.</li>" +
@@ -102,6 +108,7 @@ function assessInventory() {
     return;
   }
 
+  box.className = "feedback good";
   box.innerHTML =
     "<h3>Solider Anfang.</h3>" +
     "<p>Es ist nicht alles offen, aber auch nicht alles geregelt. Nehmt die offenen Punkte als Gesprächsliste, nicht als Vorwurf.</p>" +
@@ -138,7 +145,7 @@ function judge(button) {
   if (!selected) {
     result.className = "result show bad";
     result.innerHTML =
-      "<strong>Erst urteilen.</strong><br>Wähle A, B oder C. Sonst wird das Gericht etwas ratlos.";
+      "<strong>Erst ein Urteil wählen.</strong><br>Wähle A, B oder C. Danach erscheint die Auflösung.";
     scrollToBox(result);
     return;
   }
@@ -150,15 +157,45 @@ function judge(button) {
   }
 
   const baseText = {
-    case1: "<strong>Richtig: C.</strong><br>Romantik ist kein Eigentumsnachweis. Bei grösseren Anschaffungen zählt, was vereinbart und belegbar ist.",
-    case2: "<strong>Richtig: B.</strong><br>Liebe gibt Nähe. Nicht automatisch Entscheidungsmacht. Dafür braucht es klare Vorsorgedokumente.",
-    case3: "<strong>Richtig: B.</strong><br>Gemeint ist nicht geregelt. Ohne Testament, Erbvertrag oder Begünstigung kann die Absicht ins Leere laufen."
+    case1: "<strong>Richtig: C.</strong><br>Bei grösseren Anschaffungen zählt, was vereinbart und belegbar ist. Eigentum wird nicht durch Erinnerung klarer.",
+    case2: "<strong>Richtig: B.</strong><br>Nähe ist wichtig, ersetzt aber nicht automatisch eine Vertretungsregelung. Dafür braucht es klare Vorsorgedokumente.",
+    case3: "<strong>Richtig: B.</strong><br>Im Konkubinat erbt die Partnerperson nicht automatisch. Wer absichern will, muss es regeln."
   };
 
   const prefix = selected.value === correct
     ? ""
-    : "<strong>Fast logisch gedacht – aber rechtlich zu kurz.</strong><br>";
+    : "<strong>Verständlich gedacht – aber rechtlich zu kurz.</strong><br>";
 
   result.innerHTML = prefix + baseText[selected.name];
   scrollToBox(result);
+}
+
+function updateChecklistProgress() {
+  const boxes = Array.from(document.querySelectorAll("#finalChecklist input[type='checkbox']"));
+  const checked = boxes.filter(function (box) { return box.checked; }).length;
+  const total = boxes.length;
+
+  const text = document.getElementById("checkProgressText");
+  const bar = document.getElementById("checkProgressBar");
+  const feedback = document.getElementById("checklistFeedback");
+
+  if (text) {
+    text.textContent = checked + " von " + total + " Punkten abgehakt";
+  }
+
+  if (bar) {
+    bar.style.width = total ? (checked / total * 100) + "%" : "0%";
+  }
+
+  if (!feedback) return;
+
+  if (checked === 0) {
+    feedback.textContent = "Fang mit einem Punkt an. Mehr braucht es für den ersten Schritt nicht.";
+  } else if (checked < 4) {
+    feedback.textContent = "Guter Anfang. Die offenen Punkte sind eure nächste Gesprächsliste.";
+  } else if (checked < total) {
+    feedback.textContent = "Ihr seid schon gut unterwegs. Jetzt noch die restlichen Punkte prüfen.";
+  } else {
+    feedback.textContent = "Alles abgehakt. Jetzt lohnt sich: Dokumente ablegen und jährlich kurz prüfen.";
+  }
 }
