@@ -12,11 +12,16 @@ Digitale Vertiefung für Band 3 · Administration des Lebens.
 
 Repository Settings → Pages → Deploy from branch → main → root.
 
-## Änderung v3
+## Änderung v4
 
-- Abschnitt 3 neu: `Arbeitsblätter für euch`
-- Abschnitt 3 enthält nur eigene Arbeitsblätter / künftige PDF-Vorlagen
-- keine falschen klickbaren Download-Versprechen mehr
-- Abschnitt 4 neu: `Vorsorge und geprüfte Vorlagen`
-- Patientenverfügung, Vorsorgeauftrag und Testament sind dort gebündelt
-- Doppelung zwischen Abschnitt 3 und 4 entfernt
+- Abschnitt 3 enthält jetzt echte aufklappbare Arbeitsblätter
+- keine Hinweise `folgt` mehr
+- Arbeitsblätter sind direkt auf der Seite nutzbar
+- Inhalte:
+  - Konkubinatsvertrag
+  - Gemeinsame Anschaffung
+  - Auto gemeinsam kaufen
+  - Haushaltskonto
+  - Pensionskasse / Säule 3a / Freizügigkeit
+  - Lebensordner-Check
+- Abschnitt 4 bleibt für Vorsorge und geprüfte Vorlagen

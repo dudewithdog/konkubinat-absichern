@@ -673,3 +673,90 @@ footer {
   background: var(--green-soft);
   color: var(--green);
 }
+
+
+.worksheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.worksheet-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.worksheet-card summary {
+  cursor: pointer;
+  padding: 16px 18px;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  position: relative;
+  font-weight: 900;
+  color: var(--green);
+}
+
+.worksheet-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.worksheet-card summary::after {
+  content: "+";
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--magenta-soft);
+  color: var(--magenta-dark);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.worksheet-card[open] summary::after {
+  content: "–";
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.worksheet-card summary small {
+  color: var(--muted);
+  font-weight: 700;
+  padding-right: 38px;
+}
+
+.worksheet-body {
+  border-top: 1px solid var(--line);
+  padding: 16px 18px 18px;
+  background: #fffdf8;
+}
+
+.worksheet-body ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.worksheet-body li {
+  margin: 6px 0;
+}
+
+.micro-note {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .worksheet-grid {
+    grid-template-columns: 1fr;
+  }
+}
